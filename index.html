@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USD rate watch</title>
+<style>body{font:17px/1.5 system-ui;max-width:700px;margin:auto;padding:16px}svg{width:100%}h2{font-size:1.15rem;border-bottom:2px solid #999}</style>
+<h1>USD rate watch</h1><div id="o">Loading…</div>
+<script>
+const o=document.getElementById('o');
+function chart(n,p){p=p.filter(a=>Number.isFinite(a[1])).slice(-10);if(!p.length)return;
+const v=p.map(a=>a[1]),lo=Math.min(...v),r=Math.max(...v)-lo||1,x=i=>30+i*280/(p.length-1||1),y=q=>75-(q-lo)/r*50,l=v.at(-1),d=l-(v.at(-2)??l);
+o.insertAdjacentHTML('beforeend',`<h2>${n}: ${l} (${d>0?'up':d<0?'down':'flat'} ${Math.abs(d).toFixed(2)})</h2><svg viewBox="0 0 340 100" font-size="9" text-anchor="middle"><polyline fill="none" stroke="#1d5f8a" stroke-width="3" points="${p.map((a,i)=>x(i)+','+y(a[1]))}"/>${p.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a[1])}" r="3"/><text x="${x(i)}" y="95">${a[0].slice(5)}</text>`).join('')}</svg><small>Last data: ${p.at(-1)[0]}</small>`)}
+Promise.all(['data.json','odds.csv'].map(f=>fetch(f+'?'+Date.now()).then(r=>{if(!r.ok)throw f;return r.text()}))).then(([j,c])=>{
+const D=JSON.parse(j),[h,...rows]=c.trim().split(/\r?\n/).map(l=>l.split(','));o.textContent='';
+chart('2-year yield %',D.y2);chart('10-year yield %',D.y10);
+['Fed January hike %','Fed March hike %','Fed April hike %','ECB February hike %','Dollar index'].forEach((n,i)=>chart(n,rows.filter(r=>r[i+1]).map(r=>[r[0],+r[i+1]])));
+o.insertAdjacentHTML('beforeend','<h2>Fed and ECB news</h2>');
+for(const [t,u] of D.news){const a=document.createElement('a');a.textContent=t;if(u.startsWith('https://'))a.href=u;const q=document.createElement('p');q.append(a);o.append(q)}
+if(D.errors.length)o.append('Some data did not update: '+D.errors.join('; '))
+}).catch(()=>o.textContent='No data yet. Run the update action once, then reload.');
+</script>
