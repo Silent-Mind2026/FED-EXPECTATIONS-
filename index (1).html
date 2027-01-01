@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USD rate watch</title>
+<meta name="claude:search" content="Sample dashboard of Fed and ECB rate expectations, the dollar index, Treasury yields, a daily bias view, data calendar and USD news. Figures are a fixed snapshot, not live.">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14232f;--mute:#566775;--line:#cbd4dc;--up:#0b7a5a;--bar:#1d5f8a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a24;--card:#172733;--ink:#e6edf3;--mute:#9db0bf;--line:#30465a;--up:#4fc79f;--bar:#62a9d8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a24;--card:#172733;--ink:#e6edf3;--mute:#9db0bf;--line:#30465a;--up:#4fc79f;--bar:#62a9d8;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+td+td{white-space:nowrap}main{max-width:900px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:24px 0 6px;border-bottom:2px solid var(--line)}
+p{margin:6px 0}small{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}td+td{text-align:right;padding-left:12px}
+.bar{height:14px;background:var(--line);margin:6px 0}.bar i{display:block;height:100%;background:var(--bar)}
+b.up{color:var(--up)}
+</style>
+<div style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5"><button onclick="zm(-.15)">−</button><button onclick="zm(0)">Fit</button><button onclick="zm(.15)">+</button></div>
+<style>button{font:600 18px system-ui;min-width:48px;height:48px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}main{padding-bottom:76px!important}svg{max-width:600px}</style>
+<script>let z=1;function zm(d){z=d?Math.min(2,Math.max(.7,z+d)):1;document.querySelector('main').style.zoom=z}</script>
+<main>
+<h1>USD rate watch</h1>
+<p><small id="st">Loading…</small></p>
+<h2>Next 3 months: January to March</h2>
+<table id="top"></table>
+<p><b>In words (written 30 December):</b> the Fed is expected to hike in January and probably again in March. The ECB is expected to wait in February and may hike in March. The Fed side is stronger, which supports the dollar against the euro.</p>
+<div id="m"></div>
+<h2>2-year and 10-year yields</h2>
+<table id="yt"></table><div id="yc"></div>
+<h2>Dollar index and yields</h2>
+<table><tr><td>DXY</td><td id="dx"></td></tr><tr><td>US 2-year</td><td id="a2"></td></tr><tr><td>US 10-year</td><td id="a10"></td></tr></table>
+
+<h2>Today’s lean, 31 December</h2>
+<p>DXY bullish 55%, bearish 45%</p><div class="bar"><i style="width:55%"></i></div>
+<p>Yields higher 55%, lower 45%</p><div class="bar"><i style="width:55%"></i></div>
+<p>For: hike pricing and firm yields. Against: stretched rally, thin holiday trading and the Fed minutes.</p>
+<p><small>A judgment call, not a tested model or trading advice.</small></p>
+
+<h2>Data and events</h2>
+<table><tr><td>Fed minutes released: hawkish</td><td>done</td></tr><tr><td>5 Jan, ISM manufacturing and job openings</td><td>8:30 pm</td></tr><tr><td>7 Jan, ISM services</td><td>8:30 pm</td></tr><tr><td>8 Jan, jobs report</td><td>7:00 pm</td></tr></table>
+<p><small>Each release will show forecast, previous, actual and surprise (actual minus forecast), plus the move in odds and yields afterwards.</small></p>
+
+<h2>USD news</h2>
+<div id="news"></div>
+
+<h2>History and alerts</h2>
+<p>History grows from your daily lines and the yield data. Telegram alerts need your token and chat ID.</p>
+
+<div style="border:2px solid var(--ink);background:var(--card);padding:14px;margin-top:28px">
+<p><b>Possible dollar direction, 4–8 January: slightly up</b></p>
+<svg viewBox="0 0 340 120" width="100%" role="img" aria-label="Dollar index since 21 December and three possible paths to 8 January" fill="currentColor" font-size="11"><polyline fill="none" stroke="var(--bar)" stroke-width="3" points="20,83 45,86 70,68 95,90 120,66 145,40 170,26"/><g stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"><path d="M170 26L270 15M170 26H270M170 26L270 80"/></g><text x="276" y="19">Up 50%</text><text x="276" y="46">Flat 30%</text><text x="276" y="84">Down 20%</text><text x="20" y="112">21 Dec</text><text x="150" y="112">30 Dec</text><text x="240" y="112">8 Jan</text></svg>
+<p><small>Solid line: actual dollar index. Dashed lines: possible directions only, not price targets.</small></p>
+<p>Up: 50%</p><div class="bar"><i style="width:50%"></i></div>
+<p>Sideways: 30%</p><div class="bar"><i style="width:30%"></i></div>
+<p>Down: 20%</p><div class="bar"><i style="width:20%"></i></div>
+<table><tr><td>January hike odds 85%</td><td>supports</td></tr><tr><td>More Fed than ECB hikes expected</td><td>supports</td></tr><tr><td>10-year yield rising</td><td>supports</td></tr><tr><td>2-year yield flat</td><td>neutral</td></tr><tr><td>Rally already stretched</td><td>against</td></tr><tr><td>Weak last jobs report (−6,000)</td><td>against</td></tr></table>
+<p><b>Events, India time:</b> 5 Jan ISM manufacturing and job openings (8:30 pm), 7 Jan ISM services (8:30 pm), 8 Jan jobs report (7:00 pm; forecast +70,000).</p>
+<p><b>Changes the view:</b> a weak jobs report with a falling 2-year yield points to a lower dollar.</p>
+<p><b>Possible, not guaranteed.</b> <small>These percentages are a judgment from the factors above, not a tested model or trading advice.</small></p>
+</div>
+<script>
+function c(id,title,d,v,lo,hi,u){const x=i=>v.length>1?42+i*270/(v.length-1):177,y=q=>130-(q-lo)/(hi-lo)*110;
+let g='';for(let k=0;k<=4;k++){const q=lo+(hi-lo)*k/4;g+=`<line x1="34" x2="326" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)"/><text x="17" y="${y(q)+3}">${+q.toFixed(2)}${u}</text>`}
+document.getElementById(id).innerHTML+=`<p><b>${title}</b></p><svg viewBox="0 0 340 152" width="100%" fill="currentColor" font-size="9" text-anchor="middle">${g}<polyline fill="none" stroke="var(--bar)" stroke-width="3" points="${v.map((q,i)=>x(i)+','+y(q))}"/>${v.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q)}" r="3"/>${v.length<9||(v.length-1-i)%3==0?`<text x="${x(i)}" y="${y(q)-7}">${q}${u}</text><text x="${x(i)}" y="147">${d[i]}</text>`:''}`).join('')}</svg>`}
+const get=f=>fetch(f+'?'+Date.now()).then(r=>{if(!r.ok)throw f;return r.text()});
+const dm=d=>+d.slice(8)+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.slice(5,7)-1], row=a=>'<tr>'+a.map(v=>`<td>${v}</td>`).join('')+'</tr>';
+const el=i=>document.getElementById(i), sg=n=>(n>0?'+':'')+(+n.toFixed(2));
+const last=p=>p.length?p.at(-1)[1]:null;
+const day=p=>p.length>1?sg(p.at(-1)[1]-p.at(-2)[1])+` (from ${dm(p.at(-2)[0])})`:'not enough data';
+const week=p=>{if(!p.length)return 'not enough data';const t=Date.parse(p.at(-1)[0])-7*864e5,o=p.filter(a=>Date.parse(a[0])<=t).at(-1);return o?sg(p.at(-1)[1]-o[1])+` (from ${dm(o[0])})`:'not enough data'};
+const draw=(id,title,p,lo,hi,u)=>{if(p.length)c(id,title,p.map(a=>dm(a[0])),p.map(a=>a[1]),lo,hi,u)};
+Promise.all([get('data.json'),get('odds.csv')]).then(([j,txt])=>{
+const D=JSON.parse(j),[h,...x]=txt.trim().split(/\r?\n/).map(l=>l.split(','));
+const col=k=>{const i=h.indexOf(k);return x.filter(r=>r[i]).map(r=>[r[0],+r[i]]).sort((a,b)=>a[0].localeCompare(b[0]))};
+const meets=[['Fed: 27 January','fed_jan','hike'],['Fed: 17 March','fed_mar','hike'],['ECB: 4 February','ecb_feb','hike'],['ECB: 18 March','ecb_mar','above 2.75% by then']];
+el('top').innerHTML=meets.map(([n,k,w])=>{const p=col(k);return row([n,p.length?`${w} ${last(p)}% (${dm(p.at(-1)[0])})`:'no data'])}).join('');
+meets.forEach(([n,k],i)=>{const p=col(k);el('m').insertAdjacentHTML('beforeend',`<h2>${n}</h2><table>${row(['Daily change, points',day(p)])+row(['Weekly change, points',week(p)])}</table><div id="m${i}"></div>`);
+draw('m'+i,'Readings, up to the last 15',p.slice(-15),0,100,'%');
+const wk=p.filter((a,q)=>(p.length-1-q)%5==0).slice(-6);if(p.length>5)draw('m'+i,'Weekly (every 5th reading)',wk,0,100,'%')});
+const Y2=D.y2||[],Y10=D.y10||[],v=p=>p.length?last(p)+'%':'no data';
+el('yt').innerHTML=row(['','2-year','10-year'])+row(['Latest',v(Y2),v(Y10)])+row(['Daily change',day(Y2),day(Y10)])+row(['Weekly change',week(Y2),week(Y10)]);
+for(const [n,p] of [['2-year',Y2],['10-year',Y10]]){const q=p.slice(-15),n2=q.map(a=>a[1]);if(q.length)draw('yc',n,q,+(Math.min(...n2)-.03).toFixed(2),+(Math.max(...n2)+.03).toFixed(2),'')}
+const X=col('dxy').slice(-15),xv=X.map(a=>a[1]);if(X.length)draw('yc','Dollar index, daily',X,+(Math.min(...xv)-.2).toFixed(2),+(Math.max(...xv)+.2).toFixed(2),'');
+el('dx').textContent=last(col('dxy'))??'no data';el('a2').textContent=v(Y2);el('a10').textContent=v(Y10);
+for(const [t,u] of D.news){const a=document.createElement('a'),p=document.createElement('p');a.textContent=t;if(u.startsWith('https://'))a.href=u;p.append(a);el('news').append(p)}
+el('st').textContent='Odds typed up to '+x.at(-1)[0]+'. Yields up to '+(Y2.length?Y2.at(-1)[0]:'none')+'.'+(D.errors.length?' Some data did not update: '+D.errors.join('; '):'');
+}).catch(e=>el('st').textContent='Could not load data: '+e);
+</script>
+</main>
