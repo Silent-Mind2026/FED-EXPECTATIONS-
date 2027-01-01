@@ -1,12 +1,21 @@
-import csv, io, json, os, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import csv, io, json, os, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
 
 def fred(code):
-    rows = list(csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + code))))[1:]
-    return [[d, float(v)] for d, v in rows if v not in ("", ".")][-30:]
+    col = {"DGS2": "2 Yr", "DGS10": "10 Yr"}[code]
+    year, out = time.gmtime().tm_year, []
+    for y in (year - 1, year):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
+               f"&field_tdr_date_value={y}&page&_format=csv")
+        for r in csv.DictReader(io.StringIO(get(url))):
+            if r.get(col):
+                m, d, yy = r["Date"].split("/")
+                out.append([f"{yy}-{m}-{d}", float(r[col])])
+    return sorted(out)[-30:]
 
 try:
     old = json.load(open("data.json"))
