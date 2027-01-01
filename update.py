@@ -11,7 +11,13 @@ def fred(code):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
                f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
                f"&field_tdr_date_value={y}&page&_format=csv")
-        for r in csv.DictReader(io.StringIO(get(url))):
+        try:
+            text = get(url)
+        except Exception:
+            if out:
+                continue  # new year's file not published yet
+            raise
+        for r in csv.DictReader(io.StringIO(text)):
             if r.get(col):
                 m, d, yy = r["Date"].split("/")
                 out.append([f"{yy}-{m}-{d}", float(r[col])])

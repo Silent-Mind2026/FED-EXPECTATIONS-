@@ -58,11 +58,11 @@ b.up{color:var(--up)}
 <p><b>Possible, not guaranteed.</b> <small>These percentages are a judgment from the factors above, not a tested model or trading advice.</small></p>
 </div>
 <script>
-function c(id,title,d,v,lo,hi,u){const x=i=>42+i*270/(v.length-1),y=q=>130-(q-lo)/(hi-lo)*110;
+function c(id,title,d,v,lo,hi,u){const x=i=>v.length>1?42+i*270/(v.length-1):177,y=q=>130-(q-lo)/(hi-lo)*110;
 let g='';for(let k=0;k<=4;k++){const q=lo+(hi-lo)*k/4;g+=`<line x1="34" x2="326" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)"/><text x="17" y="${y(q)+3}">${+q.toFixed(2)}${u}</text>`}
-document.getElementById(id).innerHTML+=`<p><b>${title}</b></p><svg viewBox="0 0 340 152" width="100%" fill="currentColor" font-size="9" text-anchor="middle">${g}<polyline fill="none" stroke="var(--bar)" stroke-width="3" points="${v.map((q,i)=>x(i)+','+y(q))}"/>${v.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q)}" r="3"/><text x="${x(i)}" y="${y(q)-7}">${q}${u}</text><text x="${x(i)}" y="147">${d[i]}</text>`).join('')}</svg>`}
+document.getElementById(id).innerHTML+=`<p><b>${title}</b></p><svg viewBox="0 0 340 152" width="100%" fill="currentColor" font-size="9" text-anchor="middle">${g}<polyline fill="none" stroke="var(--bar)" stroke-width="3" points="${v.map((q,i)=>x(i)+','+y(q))}"/>${v.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q)}" r="3"/>${v.length<9||(v.length-1-i)%3==0?`<text x="${x(i)}" y="${y(q)-7}">${q}${u}</text><text x="${x(i)}" y="147">${d[i]}</text>`:''}`).join('')}</svg>`}
 const get=f=>fetch(f+'?'+Date.now()).then(r=>{if(!r.ok)throw f;return r.text()});
-const dm=d=>d.slice(8)+'/'+d.slice(5,7), row=a=>'<tr>'+a.map(v=>`<td>${v}</td>`).join('')+'</tr>';
+const dm=d=>+d.slice(8)+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.slice(5,7)-1], row=a=>'<tr>'+a.map(v=>`<td>${v}</td>`).join('')+'</tr>';
 const el=i=>document.getElementById(i), sg=n=>(n>0?'+':'')+(+n.toFixed(2));
 const last=p=>p.length?p.at(-1)[1]:null;
 const day=p=>p.length>1?sg(p.at(-1)[1]-p.at(-2)[1])+` (from ${dm(p.at(-2)[0])})`:'not enough data';
@@ -74,11 +74,12 @@ const col=k=>{const i=h.indexOf(k);return x.filter(r=>r[i]).map(r=>[r[0],+r[i]])
 const meets=[['Fed: 27 January','fed_jan','hike'],['Fed: 17 March','fed_mar','hike'],['ECB: 4 February','ecb_feb','hike'],['ECB: 18 March','ecb_mar','above 2.75% by then']];
 el('top').innerHTML=meets.map(([n,k,w])=>{const p=col(k);return row([n,p.length?`${w} ${last(p)}% (${dm(p.at(-1)[0])})`:'no data'])}).join('');
 meets.forEach(([n,k],i)=>{const p=col(k);el('m').insertAdjacentHTML('beforeend',`<h2>${n}</h2><table>${row(['Daily change, points',day(p)])+row(['Weekly change, points',week(p)])}</table><div id="m${i}"></div>`);
-draw('m'+i,'Daily',p.slice(-5),0,100,'%');
+draw('m'+i,'Readings, up to the last 15',p.slice(-15),0,100,'%');
 const wk=p.filter((a,q)=>(p.length-1-q)%5==0).slice(-6);if(p.length>5)draw('m'+i,'Weekly (every 5th reading)',wk,0,100,'%')});
 const Y2=D.y2||[],Y10=D.y10||[],v=p=>p.length?last(p)+'%':'no data';
 el('yt').innerHTML=row(['','2-year','10-year'])+row(['Latest',v(Y2),v(Y10)])+row(['Daily change',day(Y2),day(Y10)])+row(['Weekly change',week(Y2),week(Y10)]);
-for(const [n,p] of [['2-year',Y2],['10-year',Y10]]){const q=p.slice(-7),n2=q.map(a=>a[1]);if(q.length)draw('yc',n,q,+(Math.min(...n2)-.03).toFixed(2),+(Math.max(...n2)+.03).toFixed(2),'')}
+for(const [n,p] of [['2-year',Y2],['10-year',Y10]]){const q=p.slice(-15),n2=q.map(a=>a[1]);if(q.length)draw('yc',n,q,+(Math.min(...n2)-.03).toFixed(2),+(Math.max(...n2)+.03).toFixed(2),'')}
+const X=col('dxy').slice(-15),xv=X.map(a=>a[1]);if(X.length)draw('yc','Dollar index, daily',X,+(Math.min(...xv)-.2).toFixed(2),+(Math.max(...xv)+.2).toFixed(2),'');
 el('dx').textContent=last(col('dxy'))??'no data';el('a2').textContent=v(Y2);el('a10').textContent=v(Y10);
 for(const [t,u] of D.news){const a=document.createElement('a'),p=document.createElement('p');a.textContent=t;if(u.startsWith('https://'))a.href=u;p.append(a);el('news').append(p)}
 el('st').textContent='Odds typed up to '+x.at(-1)[0]+'. Yields up to '+(Y2.length?Y2.at(-1)[0]:'none')+'.'+(D.errors.length?' Some data did not update: '+D.errors.join('; '):'');
